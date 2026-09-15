@@ -1,0 +1,236 @@
+
+body {
+  margin: 0;
+  background-color: beige;
+  }
+
+
+img {
+  width: 20%;
+}
+
+/****************   Nav Section **********************/
+nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: #81b29a;
+  font-family: Helvetica;
+}
+
+.education{
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+ .about{
+  display: grid;
+  grid-template-rows: 1fr;
+ gap: 10px;
+
+border-color: black;
+box-sizing: border-box;
+box-shadow: 5px;
+margin: 10px 20px;
+}
+
+footer {
+  display: flex;
+	justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+li {list-style: none;}
+
+header section{
+  text-align: center;
+  background-color: #F4F1DE;
+}
+
+header section p{
+  display: flex;
+  justify-content: center;
+}
+
+header section a{
+  display: flex;
+  justify-content: center;
+}
+
+header h1 {
+  display: flex;
+  font-family: 'Roboto Condensed', sans-serif;
+  color: black;
+  justify-content: center;
+}
+
+header img {  
+  border-style: dashed;
+  border-radius: 2px;
+  box-shadow: 10px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+#projects{
+  display: flex;
+  margin: 10px 10px;
+}
+
+
+
+.address {
+  display: grid;
+  flex-wrap: nowrap;
+  grid-template-columns: 1fr 1fr 1fr;
+  font-style: italic;
+  color: rgb(168, 129, 129);
+  justify-content: space-between;
+  
+}
+
+.skills{
+display: grid;
+grid-template-columns: 1fr 1fr 1fr 1fr;
+ gap: 10px;
+list-style: none;
+text-align: center;
+
+}
+
+.experience{
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: row;
+  justify-content: space-around;
+}
+.experience dt{
+ justify-content: space-around;
+}
+
+.about h2{
+  margin-left: 20px;;
+text-align: center;
+}
+
+
+.education ul{
+  display: flex;
+  display: inline;
+}
+
+.address li{
+  list-style: none;
+}
+
+#awards{
+  display: flex;
+   flex-direction: column;
+   text-align: center;
+   margin: 0 10px; 
+  gap: 10px;
+ 
+}
+
+#awards dd{
+    margin: 0 0px;
+}
+
+.experience dd{
+    margin: 0 0px;
+}
+
+.tagline {
+  font-style: italic;
+  color: gray;
+}
+
+/************* Sections ********************/
+hr {
+  color: black;
+}
+
+section h3 {
+  color: black;
+  font-weight: bold;
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+/*
+
+.skills{
+  display: grid;
+  list-style: none;;
+  text-align: center;
+}
+*/
+
+
+
+
+
+section a {
+  color: black;
+    text-decoration: none;
+}
+
+
+section a:hover {
+  color: cyan;
+  transition-delay: 0.1s;
+}
+
+/**************   Projects   *****************/
+.three-col {
+	display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  text-align: center;
+  
+}
+
+.card img {
+  width: 30%;
+}
+
+.card {
+  border-style: solid;
+  border-color: brown;
+}
+
+/**************   Responsiveness   *****************/
+@media (max-width: 680px) {
+    nav {
+      flex-direction: column;
+      align-items: center;
+      
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      justify-content: center;
+      align-items: center;
+      
+    }
+}
+
+/**************   Contact Page   *****************/
+.one-col {
+display: grid;
+grid-template-columns: 1fr;
+justify-content: center;
+align-items: center;
+}
+
+input {
+  
+font-style: bold;
+padding-right: 30px;
+}
+
+textarea {
+   max-width: 25%;
+}
