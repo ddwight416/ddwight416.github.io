@@ -276,48 +276,165 @@ main > section > h2 {
   transform: translateY(-2px);
 }
 
-/* ============ Projects (responsive grid) ============ */
-.projects {
+/* ============ Projects (carousel) ============ */
+.carousel {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "prev slides next"
+    ".    dots   .";
+  align-items: center;
+  gap: 1rem 0.75rem;
+  border-radius: var(--radius);
 }
 
+.carousel:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 6px;
+}
+
+.carousel-viewport {
+  grid-area: slides;
+  overflow: hidden;
+  border-radius: var(--radius);
+  touch-action: pan-y; /* let the page scroll up and down, swipes left/right go to the carousel */
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.carousel-arrow {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 4px;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--on-dark);
+  background: var(--dark);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.carousel-arrow:hover {
+  background: var(--accent);
+  transform: scale(1.08);
+}
+
+.carousel-arrow:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+.carousel-prev {
+  grid-area: prev;
+}
+
+.carousel-next {
+  grid-area: next;
+}
+
+.carousel-dots {
+  grid-area: dots;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.carousel-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--chip-border);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.carousel-dot:hover {
+  background: var(--muted);
+}
+
+.carousel-dot.active {
+  width: 28px;
+  background: var(--accent);
+}
+
+.carousel-count {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* One project: image on the left, title and bullet points on the right */
 .ProjectItem {
+  height: 100%;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.ProjectItem:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
+.ProjectItem > div {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "img title"
+    "img list";
 }
 
 .ProjectItem img {
+  grid-area: img;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--chip-bg);
 }
 
 .ProjectItem h3 {
-  font-size: 1.2rem;
-  padding: 1rem 1.25rem 0.25rem;
+  grid-area: title;
+  align-self: end;
+  font-size: 1.6rem;
+  padding: 1.5rem 1.75rem 0.5rem;
 }
 
 .ProjectItem ul {
+  grid-area: list;
+  align-self: start;
   margin: 0;
-  padding: 0 1.25rem 1.25rem 2.5rem;
+  padding: 0 1.75rem 1.5rem 3rem;
   color: var(--muted);
-  font-size: 0.95rem;
+}
+
+.ProjectItem li + li {
+  margin-top: 0.25rem;
 }
 
 .ProjectItem li::marker {
   color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track,
+  .carousel-dot {
+    transition: none;
+  }
 }
 
 /* ============ Footer ============ */
@@ -432,5 +549,34 @@ main > .contact-form {
 
   .contact-form button {
     justify-self: stretch;
+  }
+
+  .carousel {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "slides slides slides"
+      "prev   dots   next";
+  }
+
+  .ProjectItem > div {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "img"
+      "title"
+      "list";
+  }
+
+  .ProjectItem img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .ProjectItem h3 {
+    font-size: 1.3rem;
+    padding: 1rem 1.25rem 0.25rem;
+  }
+
+  .ProjectItem ul {
+    padding: 0 1.25rem 1.25rem 2.5rem;
   }
 }
