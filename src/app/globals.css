@@ -1,27 +1,27 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap");
 
 /* ============ Colors and sizes (change these to restyle the whole site) ============ */
 :root {
   /* UGA colors: Bulldog Red, black and white */
-  --accent: #ba0c2f;       /* Bulldog Red: links, underlines, buttons */
+  --accent: #ba0c2f;       /* Bulldog Red: sidebar, links, highlights */
   --accent-dark: #8a0922;  /* red for hover */
   --accent-light: #fbe8ec; /* soft red for focus rings */
-  --dark: #000000;         /* nav and footer */
+  --dark: #000000;         /* carousel arrows */
   --on-dark: #ffffff;      /* text on black or red */
-  --bg: #f4f4f4;           /* page background */
+  --bg: #ffffff;           /* page background */
   --surface: #ffffff;      /* cards */
   --text: #111111;
   --muted: #5c5c5c;
-  --border: #e2e2e2;
-  --chip-bg: #f2f2f2;      /* skill tags */
-  --chip-border: #d0d0d0;
+  --border: #e5e5e5;
+  --chip-bg: #f4f4f4;      /* tags */
+  --chip-border: #d6d6d6;
 
+  --sidebar-width: 400px;
   --radius: 14px;
   --shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08);
-  --max-width: 960px;
 
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-heading: "Space Grotesk", "Inter", system-ui, sans-serif;
 }
 
 /* ============ Base ============ */
@@ -61,6 +61,8 @@ a {
 
 a:hover {
   color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 img {
@@ -68,196 +70,278 @@ img {
   display: block;
 }
 
-/* Center every block on the page, except the full-width nav and footer */
-main > *:not(nav):not(footer) {
-  width: min(var(--max-width), 100% - 2rem);
-  margin-inline: auto;
+/* ============ Split-screen layout ============ */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
 }
 
-/* ============ Nav ============ */
-.nav {
+/* ---- Left: red panel that stays put while the content scrolls ---- */
+.sidebar {
   position: sticky;
   top: 0;
-  z-index: 10;
+  height: 100vh;
+  overflow-y: auto;
   display: flex;
-  justify-content: flex-end;
-  padding: 0.9rem 1.5rem;
-  background: var(--dark);
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 3.5rem 3rem;
+  background: var(--accent);
+  color: var(--on-dark);
 }
 
-.nav a {
+.sidebar a {
   color: var(--on-dark);
-  font-family: var(--font-heading);
+}
+
+.header img {
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  border: 4px solid var(--on-dark);
+}
+
+.header h1 {
+  margin-top: 1.5rem;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.tagline {
+  margin: 1rem 0 0;
   font-size: 1.05rem;
-  letter-spacing: 0.03em;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.social {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.social a {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 999px;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.nav a:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-dark);
-}
-
-/* ============ Header (hero) ============ */
-.header {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  padding: 3.5rem 0 2.5rem;
-}
-
-.header img {
-  width: 180px;
-  height: 180px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 50%;
-  border: 5px solid var(--surface);
-  box-shadow: 0 0 0 4px var(--accent), var(--shadow);
-  margin-bottom: 0.5rem;
-}
-
-.header h1 {
-  font-size: clamp(2.2rem, 6vw, 3.4rem);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.tagline {
-  margin: 0;
-  max-width: 34rem;
-  font-size: 1.1rem;
-  font-style: italic;
-  color: var(--muted);
-}
-
-.header .contact {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.header .contact p {
-  margin: 0;
-  padding: 0.35rem 0.9rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.9rem;
-}
-
-/* ============ Sections (cards) ============ */
-main > section {
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.75rem 2rem;
-  margin-bottom: 1.5rem;
-}
-
-main > section > h2 {
-  display: inline-block;
-  font-size: 1.3rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 3px solid var(--accent);
-}
-
-/* ============ Education ============ */
-.education {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 0.25rem 1.5rem;
-}
-
-.education h3 {
-  grid-column: 1 / -1;
-  font-size: 1.4rem;
+.social a:hover {
+  background: var(--on-dark);
   color: var(--accent);
-  margin-bottom: 0.25rem;
+  text-decoration: none;
 }
 
-.education p {
-  margin: 0;
-  color: var(--muted);
+/* ---- Menu: the line grows next to the section you're reading ---- */
+.nav {
+  margin-top: auto;
 }
 
-/* ============ Honors and Experience (two-column lists) ============ */
-.honors,
-.experience {
+.nav ul {
+  list-style: none;
   margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: 1fr auto;
+  gap: 0.35rem;
 }
 
-.honors dt,
-.honors dd,
-.experience dt,
-.experience dd {
-  margin: 0;
-  padding: 0.75rem 0;
+.nav a {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+  padding: 0.25rem 0;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
 }
 
-.honors dt:nth-last-of-type(1),
-.honors dd:last-of-type,
-.experience dt:nth-last-of-type(1),
-.experience dd:last-of-type {
-  border-bottom: none;
+.nav a::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.25s ease;
 }
 
-.honors dt,
-.experience h4 {
-  font-weight: 600;
-  font-family: var(--font-body);
-  font-size: 1rem;
+.nav a:hover,
+.nav a.active {
+  opacity: 1;
+  text-decoration: none;
 }
 
-.honors dd,
-.experience dd {
-  justify-content: flex-end;
-  text-align: right;
+.nav a:hover::before,
+.nav a.active::before {
+  width: 4rem;
+}
+
+/* ---- Right: scrolling content ---- */
+.content {
+  width: 100%;
+  max-width: 920px;
+  padding: 4rem clamp(1.5rem, 5vw, 5rem) 2rem;
+}
+
+.content > section {
+  padding-bottom: 3.5rem;
+  scroll-margin-top: 2rem;
+}
+
+/* Section label: small red caps with a line running to the edge */
+.content > section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.content > section > h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.about {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  max-width: 44rem;
+}
+
+.subhead {
+  margin: 2rem 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ============ Timeline rows (education, honors, experience, skills) ============ */
+.item {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.content > section > h2 + .item {
+  border-top: none;
+  padding-top: 0;
+}
+
+.item-date {
+  padding-top: 0.2rem;
+  font-size: 0.9rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
-/* ============ Skills (pills) ============ */
+.item h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: color 0.15s ease;
+}
+
+.item:hover h3 {
+  color: var(--accent);
+}
+
+.item-org {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+.item .subhead {
+  margin-top: 1rem;
+}
+
+.bullets {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.bullets li {
+  margin-top: 0.4rem;
+}
+
+.bullets li::marker {
+  color: var(--accent);
+}
+
+/* ============ Tags (coursework, project tech) ============ */
+.tags {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tags li {
+  padding: 0.2rem 0.75rem;
+  font-size: 0.85rem;
+  background: var(--chip-bg);
+  border-radius: 999px;
+}
+
+.tags.small li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* ============ Skills (tags with icons) ============ */
 .skills {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .skills li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 1rem;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
   background: var(--chip-bg);
   color: var(--text);
   border: 1px solid var(--chip-border);
   border-radius: 999px;
   font-weight: 500;
-  font-size: 0.95rem;
-  transition: transform 0.15s ease, background 0.15s ease;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
 .skills li:has(img) {
-  padding-left: 0.5rem;
+  padding-left: 0.4rem;
 }
 
 .skills img {
@@ -297,11 +381,12 @@ main > section > h2 {
   grid-area: slides;
   overflow: hidden;
   border-radius: var(--radius);
-  touch-action: pan-y; /* let the page scroll up and down, swipes left/right go to the carousel */
+  touch-action: pan-y; /* page still scrolls up and down; left/right swipes go to the carousel */
 }
 
 .carousel-track {
   display: flex;
+  align-items: stretch;
   transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -379,7 +464,7 @@ main > section > h2 {
   font-variant-numeric: tabular-nums;
 }
 
-/* One project: image on the left, title and bullet points on the right */
+/* One project: image on the left, details on the right */
 .ProjectItem {
   height: 100%;
   border: 1px solid var(--border);
@@ -391,50 +476,51 @@ main > section > h2 {
 .ProjectItem > div {
   height: 100%;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  grid-template-areas:
-    "img title"
-    "img list";
+  grid-template-columns: 0.9fr 1.1fr;
 }
 
 .ProjectItem img {
-  grid-area: img;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: 280px;
   object-fit: contain; /* show the whole image, whatever its shape */
-  padding: 1rem;
+  padding: 1.25rem;
   background: var(--surface);
   border-right: 1px solid var(--border);
 }
 
-.ProjectItem h3 {
-  grid-area: title;
-  align-self: end;
-  font-size: 1.6rem;
-  padding: 1.5rem 1.75rem 0.5rem;
+.project-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 1.75rem;
 }
 
-.ProjectItem ul {
-  grid-area: list;
-  align-self: start;
-  margin: 0;
-  padding: 0 1.75rem 1.5rem 3rem;
-  color: var(--muted);
+.project-text h3 {
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
 }
 
-.ProjectItem li + li {
-  margin-top: 0.25rem;
+.project-text h3 a {
+  color: var(--text);
 }
 
-.ProjectItem li::marker {
+.project-text h3 a:hover {
   color: var(--accent);
 }
 
+.project-text .bullets {
+  font-size: 0.95rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .carousel-track,
-  .carousel-dot {
+  .carousel-dot,
+  .nav a::before {
     transition: none;
   }
 }
@@ -442,51 +528,55 @@ main > section > h2 {
 /* ============ Footer ============ */
 .footer {
   display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-top: 3rem;
-  padding: 1.5rem;
-  background: var(--dark);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
-.footer a {
-  color: var(--on-dark);
-}
-
-.footer a:hover {
-  color: var(--on-dark);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
 }
 
 /* ============ Contact page ============ */
 .page-title {
-  text-align: center;
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  padding: 3rem 0 1rem;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
 }
 
 .contact-info {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-info dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 2rem;
 }
 
-.contact-info p {
-  margin: 0;
+.contact-info dd {
+  margin: 0.2rem 0 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
-main > .contact-form {
+.contact-form {
   max-width: 560px;
   display: grid;
   gap: 1.1rem;
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 2rem;
 }
 
 .contact-form label {
@@ -502,15 +592,15 @@ main > .contact-form {
   font: inherit;
   font-weight: 400;
   color: var(--text);
-  padding: 0.7rem 0.9rem;
-  background: var(--bg);
+  padding: 0.75rem 0.9rem;
+  background: var(--chip-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .contact-form textarea {
-  min-height: 140px;
+  min-height: 160px;
   resize: vertical;
 }
 
@@ -529,7 +619,7 @@ main > .contact-form {
   background: var(--accent);
   border: none;
   border-radius: 999px;
-  padding: 0.75rem 2rem;
+  padding: 0.8rem 2rem;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.15s ease;
 }
@@ -539,48 +629,118 @@ main > .contact-form {
   transform: translateY(-1px);
 }
 
-/* ============ Small screens ============ */
-@media (max-width: 600px) {
-  main > section {
-    padding: 1.25rem;
+/* ============ Tablets and phones: the red panel becomes a header ============ */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
   }
 
+  /* The panel's pieces become separate rows so the menu can stick to the top of the screen */
+  .sidebar {
+    display: contents;
+  }
+
+  .header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.25rem;
+    align-items: center;
+    padding: 2.5rem 1.5rem 1.5rem;
+    background: var(--accent);
+    color: var(--on-dark);
+  }
+
+  .header img {
+    width: 84px;
+    height: 84px;
+    border-width: 3px;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 2.1rem;
+  }
+
+  .tagline,
+  .social {
+    grid-column: 1 / -1;
+  }
+
+  /* The menu becomes a row of links that sticks to the top while scrolling */
   .nav {
-    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 0.8rem 1.5rem;
+    color: var(--on-dark);
+    background: var(--accent-dark);
+    overflow-x: auto;
   }
 
-  .contact-form button {
-    justify-self: stretch;
+  .nav ul {
+    display: flex;
+    gap: 1.25rem;
   }
 
-  .carousel {
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas:
-      "slides slides slides"
-      "prev   dots   next";
+  .nav a {
+    white-space: nowrap;
+    font-size: 0.78rem;
+  }
+
+  .nav a::before {
+    display: none;
+  }
+
+  .nav a.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+
+  .content {
+    padding-top: 2.5rem;
+  }
+
+  /* leave room for the sticky menu when jumping to a section */
+  .content > section {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
   }
 
   .ProjectItem > div {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-      "img"
-      "title"
-      "list";
   }
 
   .ProjectItem img {
+    min-height: 0;
+    height: auto;
     aspect-ratio: 16 / 10;
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
 
-  .ProjectItem h3 {
-    font-size: 1.3rem;
-    padding: 1rem 1.25rem 0.25rem;
+  .about {
+    font-size: 1.05rem;
   }
 
-  .ProjectItem ul {
-    padding: 0 1.25rem 1.25rem 2.5rem;
+  .project-text {
+    padding: 1.25rem;
+  }
+
+  .carousel {
+    grid-template-areas:
+      "slides slides slides"
+      "prev   dots   next";
+  }
+
+  .contact-form button {
+    justify-self: stretch;
   }
 }

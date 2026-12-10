@@ -13,32 +13,40 @@ import Projects from "./components/Projects";
 const resume = resumeData as Resume;
 
 export default function Home() {
-  const { name, tagline, headshot, contact, education, honors_and_awards, skills, leadership_and_experience, projects } = resume;
+  const { name, tagline, about, headshot, contact, education, honors_and_awards, skills, leadership_and_experience, projects } = resume;
 
   return (
-    <main>
-      <Nav name={name} context="home"/>
-      <Header name={name} headshot={headshot} tagline={tagline} {... contact}/>
-       <Section title="education">
-        <EducationList education={education}/>
-      </Section>
+    <div className="layout">
+      <aside className="sidebar">
+        <Header name={name} headshot={headshot} tagline={tagline} {...contact} />
+        <Nav context="home" />
+      </aside>
 
-      <Section title="Honors and Awards">
-        <Honors honors={honors_and_awards}/>
-      </Section>
+      <main className="content">
+        <Section title="About">
+          <p className="about">{about}</p>
+        </Section>
 
-      <Section title="Skills">
-        <Skills  skills={skills}/>
-      </Section>
+        <Section title="Education">
+          <EducationList education={education} />
+          <h3 className="subhead">Honors and awards</h3>
+          <Honors honors={honors_and_awards} />
+        </Section>
 
-      <Section title="Leadership and Experience">
-        <Experience experience={leadership_and_experience}/>
-      </Section>
+        <Section title="Experience">
+          <Experience experience={leadership_and_experience} />
+        </Section>
 
-       <Section title = "projects">
-        <Projects project={projects}/>
-      </Section>
-      <Footer name={name} linkedin={contact.linkedin}/>
-    </main>
+        <Section title="Projects">
+          <Projects project={projects} />
+        </Section>
+
+        <Section title="Skills">
+          <Skills skills={skills} />
+        </Section>
+
+        <Footer name={name} linkedin={contact.linkedin} github={contact.github} />
+      </main>
+    </div>
   );
 }

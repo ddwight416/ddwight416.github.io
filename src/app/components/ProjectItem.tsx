@@ -1,22 +1,27 @@
 import Image from "next/image";
 import type { Project } from "@/types/resume";
 
-export default function ProjectItem({ project } : {project : Project}) {
+export default function ProjectItem({ project }: { project: Project }) {
+  const { title, image, tech, descr, link } = project;
 
-    const {title, image} = project
-    return(
-        <article className="ProjectItem">
-            <div>
-            <Image src={image} alt={title} width={400} height = {250}/>
-            <h3>{title}</h3>
-            <ul>
-            {project.descr.map((d: string) => (
-                <li key={d}>{d}</li>
+  return (
+    <article className="ProjectItem">
+      <div>
+        <Image src={image} alt={title} width={400} height={300} />
+        <div className="project-text">
+          <h3>{link ? <a href={link} target="_blank" rel="noopener noreferrer">{title} ↗</a> : title}</h3>
+          <ul className="tags small">
+            {tech.map((t) => (
+              <li key={t}>{t}</li>
             ))}
-            </ul>
-            </div>
-        </article>
-        
-        
-    );
+          </ul>
+          <ul className="bullets">
+            {descr.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </article>
+  );
 }

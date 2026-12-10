@@ -1,46 +1,125 @@
 {
   "name": "Dont'e Dwight",
-  "tagline": "Interested in Full-Stack Development and Software Engineering",
+  "tagline": "Computer science student at the University of Georgia, interested in full-stack development and software engineering.",
+  "about": "I'm a computer science student at the University of Georgia, graduating in July 2027. I build web apps with React, Next.js and Node.js, and I've worked in Java, C and C++ since mentoring more than 100 students as a teaching assistant at Clemson. Outside of class I'm a Director at Chick-fil-A, where I run full restaurant operations and lead a team through high-volume shifts.",
   "headshot": "/images/headshot.jpg",
   "contact": {
-    "address": "8 Cedar Ct, Newnan, GA",
     "phone": "(678) 458-8605",
     "email": "ddonte61@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/ddwight"
+    "linkedin": "https://www.linkedin.com/in/ddwight",
+    "github": "https://github.com/ddwight416"
   },
   "education": {
     "school": "University of Georgia",
+    "location": "Athens, GA",
+    "degree": "Bachelor of Science in Computer Science",
     "gpa": "3.66",
-    "degree": "Bachelor of Science",
-    "graduation_date": "July 2027"
+    "graduation_date": "Expected July 2027",
+    "coursework": [
+      "Data Structures",
+      "Algorithms",
+      "Software Development",
+      "Software Engineering",
+      "Systems Programming",
+      "Web Programming",
+      "Database Management",
+      "Computer Networks",
+      "Computer Architecture",
+      "Theory of Computing",
+      "Discrete Math"
+    ]
   },
   "honors_and_awards": [
     { "honor": "Dean's List", "date": "2021, 2026" },
     { "honor": "Scholarship Award", "date": "2023, 2026" },
-    {"honor": "President's List", "date": "2019, 2020"}
+    { "honor": "President's List", "date": "2019, 2020" }
   ],
-  "skills": ["HTML", "Java", "JavaScript", "React", "CSS", "C", "C++", "Nodejs", "Python"],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["Java", "Python", "C", "C++", "HTML", "CSS", "JavaScript", "TypeScript", "SQL"]
+    },
+    {
+      "category": "Frameworks & Libraries",
+      "items": ["React", "Node.js", "Next.js", "Tailwind CSS", "Mongoose", "JUnit", "Java Swing"]
+    },
+    {
+      "category": "Developer Tools",
+      "items": ["Git", "VS Code", "IntelliJ", "Eclipse", "Vim", "Emacs", "Postman"]
+    },
+    {
+      "category": "Databases",
+      "items": ["MongoDB"]
+    },
+    {
+      "category": "Operating Systems",
+      "items": ["Unix", "Linux", "Ubuntu", "Windows"]
+    }
+  ],
   "leadership_and_experience": [
-    { "position": "Director of Operations", "date": "2020–Present"},
-    { "position": "Teaching Assistant", "date": "2020-2021"},
-    { "position": "Software Engineer Intern", "date": "2022"}
+    {
+      "position": "Director",
+      "organization": "Chick-fil-A",
+      "location": "Newnan, GA",
+      "date": "Aug 2020 – Present",
+      "bullets": [
+        "Lead full restaurant operations independently, managing scheduling, inventory and food-safety compliance while directing the team through high-volume shifts",
+        "Drove customer satisfaction into the top 5% nationally (87% OSAT, lunch daypart) and CEM performance into the top 20–25% nationally",
+        "Maintain 95%+ quality and food-safety scores, including multiple 100% health inspections, while overseeing cash handling and payroll accuracy",
+        "Grew into training, drive-thru operations, scheduling and HR duties, including hiring, promotions and disciplinary actions"
+      ]
+    },
+    {
+      "position": "Software Developer (Volunteer)",
+      "organization": "LCR-Dixon",
+      "location": "Newnan, GA",
+      "date": "Jun 2021 – Aug 2021",
+      "bullets": [
+        "Converted LCR-Dixon's SAP software from procedural to object-oriented ABAP code, following the company's established coding standards",
+        "Developed ABAP software in SAP that simplified tax complexity for business clients",
+        "Managed client-supplied data in Excel spreadsheets for entry into the system"
+      ]
+    },
+    {
+      "position": "Undergraduate Teaching Assistant",
+      "organization": "Clemson University",
+      "location": "Clemson, SC",
+      "date": "Aug 2020 – May 2021",
+      "bullets": [
+        "Delivered lab instruction and mentored 100+ students in Java, C and C++, developing lab projects and exams alongside professors and graduate TAs",
+        "Reviewed and debugged student code in three languages, finding logic errors and memory issues, and graded 200+ assignments per semester against structured rubrics"
+      ]
+    }
   ],
   "projects": [
     {
-      "title": "Portfolio Website",
-      "image": "/images/img_avatar.png",
-      "descr": ["Built with HTML/CSS", "Deployed on Netlify"]
-    },
-    {
-      "title": "Halloween Matching Game",
-      "image": "/images/scary-pumpkin.jpeg",
-      "descr": ["Built in React", "Used localStorage"]
-    },
-    {
       "title": "Final Fantasy Matching Game",
       "image": "/images/FF-image.jpeg",
-      "descr": ["JSON to HTML conversion", "Practice with DOM"]
+      "tech": ["Next.js", "React", "Tailwind CSS", "JavaScript"],
+      "descr": [
+        "Built a memory-matching web app with Next.js and Tailwind CSS as a Trace Camp demo",
+        "Deployed live to Vercel, with version control on GitHub",
+        "Presented it virtually to university professors and Trace Camp attendees"
+      ]
+    },
+    {
+      "title": "Pumpkin Game",
+      "image": "/images/scary-pumpkin.jpeg",
+      "tech": ["Java"],
+      "descr": [
+        "Built the time-tracking system and in-game feedback display in Java for a team hackathon project",
+        "Collaborated with a 4-person team covering graphics, GUI and scoring at Clemson's HelloWorld hackathon"
+      ]
+    },
+    {
+      "title": "Personal Portfolio Website",
+      "image": "/images/portfolio.png",
+      "tech": ["Next.js", "React", "TypeScript", "CSS"],
+      "descr": [
+        "Built an interactive, data-driven portfolio with sections for projects, skills, experience and education",
+        "Every section renders from a single JSON file, so adding a new project or job means editing data, not code",
+        "Features a project carousel with keyboard and swipe controls, and a navigation menu that follows your scroll position"
+      ]
     }
   ]
 }
-
