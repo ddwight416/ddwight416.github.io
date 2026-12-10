@@ -237,6 +237,9 @@ main > section > h2 {
 }
 
 .skills li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.4rem 1rem;
   background: var(--sage-light);
   color: var(--navy);
@@ -245,6 +248,19 @@ main > section > h2 {
   font-weight: 500;
   font-size: 0.95rem;
   transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.skills li:has(img) {
+  padding-left: 0.5rem;
+}
+
+.skills img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  padding: 2px;
+  background: var(--card);
+  border-radius: 50%;
 }
 
 .skills li:hover {
