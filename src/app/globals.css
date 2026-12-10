@@ -403,8 +403,10 @@ main > section > h2 {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: var(--chip-bg);
+  object-fit: contain; /* show the whole image, whatever its shape */
+  padding: 1rem;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
 }
 
 .ProjectItem h3 {
@@ -569,6 +571,8 @@ main > .contact-form {
 
   .ProjectItem img {
     aspect-ratio: 16 / 10;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
   }
 
   .ProjectItem h3 {

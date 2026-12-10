@@ -33,12 +33,12 @@
     },
     {
       "title": "Halloween Matching Game",
-      "image": "/images/img_avatar.png",
+      "image": "/images/scary-pumpkin.jpeg",
       "descr": ["Built in React", "Used localStorage"]
     },
     {
       "title": "Final Fantasy Matching Game",
-      "image": "/images/img_avatar.png",
+      "image": "/images/FF-image.jpeg",
       "descr": ["JSON to HTML conversion", "Practice with DOM"]
     }
   ]
