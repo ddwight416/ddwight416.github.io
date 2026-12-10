@@ -12,12 +12,24 @@ export type ExperienceItem = {
   link?: string;
 };
 
+// Longer write-up shown in the project's "Read more" window. Every field is optional:
+// leave out any you don't need, and leave out "details" entirely to hide the button.
+export type ProjectDetails = {
+  summary?: string;      // one or two sentences: what it is and who it's for
+  role?: string;         // what you personally did, especially on team projects
+  how_it_works?: string; // the interesting technical decisions
+  challenge?: string;    // a problem you hit and how you solved it
+  result?: string;       // who used it, where you presented it, what's next
+};
+
 export type Project = {
   title: string;
   image: string;
   tech: string[];
-  descr: string[];
-  link?: string;
+  descr: string[];       // 2-3 short bullets shown on the slide
+  demo?: string;         // link to the live project
+  repo?: string;         // link to the code
+  details?: ProjectDetails;
 };
 
 export type Education = {

@@ -3,11 +3,13 @@
 import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import type { Project } from "@/types/resume";
 import ProjectItem from "./ProjectItem";
+import ProjectDetails from "./ProjectDetails";
 
 const SWIPE_DISTANCE = 50; // px a finger must move to count as a swipe
 
 export default function Projects({ project }: { project: Project[] }) {
   const [index, setIndex] = useState(0);
+  const [openProject, setOpenProject] = useState<Project | null>(null); // the "Read more" window
   const touchStartX = useRef<number | null>(null);
   const count = project.length;
 
@@ -39,54 +41,59 @@ export default function Projects({ project }: { project: Project[] }) {
   };
 
   return (
-    <div
-      className="carousel"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Projects"
-      tabIndex={0}
-      onKeyDown={onKeyDown}
-    >
-      <button className="carousel-arrow carousel-prev" onClick={prev} aria-label="Previous project">
-        ‹
-      </button>
+    <>
+      <div
+        className="carousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Projects"
+        tabIndex={0}
+        onKeyDown={onKeyDown}
+      >
+        <button className="carousel-arrow carousel-prev" onClick={prev} aria-label="Previous project">
+          ‹
+        </button>
 
-      <div className="carousel-viewport" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
+        <div className="carousel-viewport" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
+            {project.map((p, i) => (
+              <div
+                className="carousel-slide"
+                key={p.title}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${count}: ${p.title}`}
+                aria-hidden={i !== index}
+                inert={i !== index}
+              >
+                <ProjectItem project={p} onReadMore={p.details ? () => setOpenProject(p) : undefined} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <button className="carousel-arrow carousel-next" onClick={next} aria-label="Next project">
+          ›
+        </button>
+
+        <div className="carousel-dots">
           {project.map((p, i) => (
-            <div
-              className="carousel-slide"
+            <button
               key={p.title}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${count}: ${p.title}`}
-              aria-hidden={i !== index}
-              inert={i !== index}
-            >
-              <ProjectItem project={p} />
-            </div>
+              className={i === index ? "carousel-dot active" : "carousel-dot"}
+              onClick={() => goTo(i)}
+              aria-label={`Show ${p.title}`}
+              aria-current={i === index}
+            />
           ))}
+          <span className="carousel-count" aria-live="polite">
+            {index + 1} / {count}
+          </span>
         </div>
       </div>
 
-      <button className="carousel-arrow carousel-next" onClick={next} aria-label="Next project">
-        ›
-      </button>
-
-      <div className="carousel-dots">
-        {project.map((p, i) => (
-          <button
-            key={p.title}
-            className={i === index ? "carousel-dot active" : "carousel-dot"}
-            onClick={() => goTo(i)}
-            aria-label={`Show ${p.title}`}
-            aria-current={i === index}
-          />
-        ))}
-        <span className="carousel-count" aria-live="polite">
-          {index + 1} / {count}
-        </span>
-      </div>
-    </div>
+      {/* Outside the carousel, so arrow keys in the window don't change the slide */}
+      <ProjectDetails project={openProject} onClose={() => setOpenProject(null)} />
+    </>
   );
 }

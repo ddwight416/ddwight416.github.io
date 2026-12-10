@@ -513,6 +513,183 @@ img {
   font-size: 0.95rem;
 }
 
+/* "Read more" button on a slide */
+.read-more {
+  align-self: flex-start;
+  margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--on-dark);
+  background: var(--dark);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.read-more span {
+  transition: transform 0.15s ease;
+}
+
+.read-more:hover {
+  background: var(--accent);
+}
+
+.read-more:hover span {
+  transform: translateX(3px);
+}
+
+.read-more:focus-visible,
+.dialog-close:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+/* ============ Project "Read more" window ============ */
+.project-dialog {
+  width: min(760px, calc(100% - 2rem));
+  max-height: calc(100vh - 3rem);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  background: var(--surface);
+  overflow: auto;
+}
+
+.project-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.project-dialog[open] {
+  animation: dialog-in 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+/* stop the page behind from scrolling while the window is open */
+body:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.dialog-body {
+  position: relative;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--on-dark);
+  background: var(--dark);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.dialog-close:hover {
+  background: var(--accent);
+}
+
+.dialog-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: contain;
+  padding: 1.5rem;
+  background: var(--chip-bg);
+  border-bottom: 4px solid var(--accent);
+}
+
+.dialog-text {
+  padding: 1.75rem 2rem 2rem;
+}
+
+.dialog-text h3 {
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
+.dialog-summary {
+  margin: 1.25rem 0 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.dialog-text section {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.dialog-text h4 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.dialog-text section p {
+  margin: 0.4rem 0 0;
+}
+
+.dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+  color: var(--on-dark);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+}
+
+.button:hover {
+  color: var(--on-dark);
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.button.outline {
+  color: var(--accent);
+  background: transparent;
+}
+
+.button.outline:hover {
+  color: var(--on-dark);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -522,6 +699,10 @@ img {
   .carousel-dot,
   .nav a::before {
     transition: none;
+  }
+
+  .project-dialog[open] {
+    animation: none;
   }
 }
 
@@ -742,5 +923,18 @@ img {
 
   .contact-form button {
     justify-self: stretch;
+  }
+
+  .dialog-text {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .dialog-text h3 {
+    font-size: 1.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .dialog-image {
+    aspect-ratio: 16 / 10;
   }
 }

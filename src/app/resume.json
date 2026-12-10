@@ -30,30 +30,72 @@
     ]
   },
   "honors_and_awards": [
-    { "honor": "Dean's List", "date": "2021, 2026" },
-    { "honor": "Scholarship Award", "date": "2023, 2026" },
-    { "honor": "President's List", "date": "2019, 2020" }
+    {
+      "honor": "Dean's List",
+      "date": "2021, 2026"
+    },
+    {
+      "honor": "Scholarship Award",
+      "date": "2023, 2026"
+    },
+    {
+      "honor": "President's List",
+      "date": "2019, 2020"
+    }
   ],
   "skills": [
     {
       "category": "Languages",
-      "items": ["Java", "Python", "C", "C++", "HTML", "CSS", "JavaScript", "TypeScript", "SQL"]
+      "items": [
+        "Java",
+        "Python",
+        "C",
+        "C++",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "SQL"
+      ]
     },
     {
       "category": "Frameworks & Libraries",
-      "items": ["React", "Node.js", "Next.js", "Tailwind CSS", "Mongoose", "JUnit", "Java Swing"]
+      "items": [
+        "React",
+        "Node.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Mongoose",
+        "JUnit",
+        "Java Swing"
+      ]
     },
     {
       "category": "Developer Tools",
-      "items": ["Git", "VS Code", "IntelliJ", "Eclipse", "Vim", "Emacs", "Postman"]
+      "items": [
+        "Git",
+        "VS Code",
+        "IntelliJ",
+        "Eclipse",
+        "Vim",
+        "Emacs",
+        "Postman"
+      ]
     },
     {
       "category": "Databases",
-      "items": ["MongoDB"]
+      "items": [
+        "MongoDB"
+      ]
     },
     {
       "category": "Operating Systems",
-      "items": ["Unix", "Linux", "Ubuntu", "Windows"]
+      "items": [
+        "Unix",
+        "Linux",
+        "Ubuntu",
+        "Windows"
+      ]
     }
   ],
   "leadership_and_experience": [
@@ -95,31 +137,59 @@
     {
       "title": "Final Fantasy Matching Game",
       "image": "/images/FF-image.jpeg",
-      "tech": ["Next.js", "React", "Tailwind CSS", "JavaScript"],
+      "tech": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "JavaScript"
+      ],
       "descr": [
         "Built a memory-matching web app with Next.js and Tailwind CSS as a Trace Camp demo",
         "Deployed live to Vercel, with version control on GitHub",
         "Presented it virtually to university professors and Trace Camp attendees"
-      ]
+      ],
+      "details": {
+        "summary": "A Final Fantasy-themed memory-matching web game, built as a demo for Trace Camp.",
+        "how_it_works": "Built with Next.js and React and styled with Tailwind CSS. The code is versioned on GitHub and the game is deployed live on Vercel.",
+        "result": "Presented virtually to university professors and Trace Camp attendees."
+      }
     },
     {
       "title": "Pumpkin Game",
       "image": "/images/scary-pumpkin.jpeg",
-      "tech": ["Java"],
+      "tech": [
+        "Java"
+      ],
       "descr": [
         "Built the time-tracking system and in-game feedback display in Java for a team hackathon project",
         "Collaborated with a 4-person team covering graphics, GUI and scoring at Clemson's HelloWorld hackathon"
-      ]
+      ],
+      "details": {
+        "summary": "A Java game built by a 4-person team at Clemson's HelloWorld hackathon.",
+        "role": "I built the time-tracking system and the in-game feedback display. My teammates handled the graphics, the GUI and scoring."
+      }
     },
     {
       "title": "Personal Portfolio Website",
       "image": "/images/portfolio.png",
-      "tech": ["Next.js", "React", "TypeScript", "CSS"],
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "CSS"
+      ],
       "descr": [
         "Built an interactive, data-driven portfolio with sections for projects, skills, experience and education",
         "Every section renders from a single JSON file, so adding a new project or job means editing data, not code",
         "Features a project carousel with keyboard and swipe controls, and a navigation menu that follows your scroll position"
-      ]
+      ],
+      "repo": "https://github.com/ddwight416/ddwight416.github.io",
+      "details": {
+        "summary": "This site: my portfolio, rebuilt in Next.js, React and TypeScript from my earlier HTML and CSS version.",
+        "role": "I designed and built the whole site, from the layout and UGA color scheme to the interactive parts.",
+        "how_it_works": "Every section renders from a single resume.json file through typed React components, so adding a job or project means editing data, not code. The site is exported as static HTML so it can be hosted on GitHub Pages.",
+        "challenge": "Making the side menu follow the reader. It tracks which section heading has passed the upper part of the screen, with special cases for the very top and bottom of the page so short sections still highlight correctly."
+      }
     }
   ]
 }
