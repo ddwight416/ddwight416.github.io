@@ -1,26 +1,410 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap");
 
+/* ============ Colors and sizes (change these to restyle the whole site) ============ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #f4f1de;      /* page background (from your original site) */
+  --sage: #81b29a;       /* accent (from your original nav) */
+  --sage-dark: #5e8f78;
+  --sage-light: #e3efe8;
+  --terracotta: #e07a5f; /* second accent */
+  --navy: #3d405b;       /* text, nav and footer */
+  --muted: #6b6e85;
+  --card: #ffffff;
+  --border: #e6e1c8;
+
+  --radius: 14px;
+  --shadow: 0 2px 6px rgba(61, 64, 91, 0.06), 0 8px 24px rgba(61, 64, 91, 0.08);
+  --max-width: 960px;
+
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Roboto Condensed", "Arial Narrow", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============ Base ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  margin: 0;
+}
+
+a {
+  color: var(--sage-dark);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--terracotta);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Center every block on the page, except the full-width nav and footer */
+main > *:not(nav):not(footer) {
+  width: min(var(--max-width), 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ============ Nav ============ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.9rem 1.5rem;
+  background: var(--navy);
+}
+
+.nav a {
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(244, 241, 222, 0.35);
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav a:hover {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: var(--navy);
+}
+
+/* ============ Header (hero) ============ */
+.header {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 3.5rem 0 2.5rem;
+}
+
+.header img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  border: 5px solid var(--card);
+  box-shadow: 0 0 0 4px var(--sage), var(--shadow);
+  margin-bottom: 0.5rem;
+}
+
+.header h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.header .contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.header .contact p {
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+/* ============ Sections (cards) ============ */
+main > section {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+main > section > h2 {
+  display: inline-block;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--terracotta);
+}
+
+/* ============ Education ============ */
+.education {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.25rem 1.5rem;
+}
+
+.education h3 {
+  grid-column: 1 / -1;
+  font-size: 1.4rem;
+  color: var(--sage-dark);
+  margin-bottom: 0.25rem;
+}
+
+.education p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ============ Honors and Experience (two-column lists) ============ */
+.honors,
+.experience {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.honors dt,
+.honors dd,
+.experience dt,
+.experience dd {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.honors dt:nth-last-of-type(1),
+.honors dd:last-of-type,
+.experience dt:nth-last-of-type(1),
+.experience dd:last-of-type {
+  border-bottom: none;
+}
+
+.honors dt,
+.experience h4 {
+  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.honors dd,
+.experience dd {
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ Skills (pills) ============ */
+.skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skills li {
+  padding: 0.4rem 1rem;
+  background: var(--sage-light);
+  color: var(--navy);
+  border: 1px solid var(--sage);
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.skills li:hover {
+  background: var(--sage);
+  transform: translateY(-2px);
+}
+
+/* ============ Projects (responsive grid) ============ */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.ProjectItem {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ProjectItem:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.ProjectItem img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--sage-light);
+}
+
+.ProjectItem h3 {
+  font-size: 1.2rem;
+  padding: 1rem 1.25rem 0.25rem;
+}
+
+.ProjectItem ul {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.ProjectItem li::marker {
+  color: var(--terracotta);
+}
+
+/* ============ Footer ============ */
+.footer {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--navy);
+}
+
+.footer a {
+  color: var(--cream);
+}
+
+.footer a:hover {
+  color: var(--sage);
+}
+
+/* ============ Contact page ============ */
+.page-title {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  padding: 3rem 0 1rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.contact-info p {
+  margin: 0;
+}
+
+main > .contact-form {
+  max-width: 560px;
+  display: grid;
+  gap: 1.1rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  color: var(--navy);
+  padding: 0.7rem 0.9rem;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px var(--sage-light);
+}
+
+.contact-form button {
+  justify-self: start;
+  font: inherit;
+  font-weight: 600;
+  color: var(--card);
+  background: var(--terracotta);
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.contact-form button:hover {
+  background: #c9654b;
+  transform: translateY(-1px);
+}
+
+/* ============ Small screens ============ */
+@media (max-width: 600px) {
+  main > section {
+    padding: 1.25rem;
+  }
+
+  .nav {
+    justify-content: center;
+  }
+
+  .contact-form button {
+    justify-self: stretch;
+  }
 }

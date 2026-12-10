@@ -16,8 +16,8 @@ export default function ContactPage() {
     <main>
       <Nav name={name} context="contact" />
 
-      <h1>Contact {name}</h1>
-      <div className="contact">
+      <h1 className="page-title">Contact {name}</h1>
+      <div className="contact-info">
         <p>{address}</p>
         <p>{phone}</p>
         <p>{email}</p>

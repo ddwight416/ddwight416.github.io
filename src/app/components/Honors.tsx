@@ -5,7 +5,7 @@ export default function Honors( {honors} : {honors: Honor[]}) {
  
 
   return (
-   <dl>
+   <dl className="honors">
     {honors.map (({honor, date}) => (
       <Fragment key={honor}>
       <dt>{honor}</dt>
