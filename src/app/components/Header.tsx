@@ -5,6 +5,7 @@ import Link from "next/link";
 type imageProps = {
   name: string;
   headshot: string;
+  tagline: string;
 } & Contact;
 
 export default function Header({tagline, headshot, name, address, phone, email}: imageProps) {
