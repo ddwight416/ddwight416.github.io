@@ -233,32 +233,33 @@
       ],
       "tech": [
         "Java",
-        "Java Swing",
-        "JavaFX"
+        "Java Swing"
       ],
       "descr": [
-        "Halloween click game: smash the healthy pumpkins, but hidden rotten ones end the game",
-        "Built in 24 hours by a team of first-year students at Clemson's HelloWorld hackathon",
+        "Halloween click game: smash the healthy pumpkins before the 10-second timer runs out, but rotten ones end the game",
+        "Built in 24 hours by a team of four first-year students at Clemson's HelloWorld hackathon",
         "I built the countdown timer and the on-screen feedback"
       ],
       "details": {
         "summary": "A game that challenges you to find and destroy every healthy pumpkin in the patch on Halloween. Players click pumpkins to smash them and build a high score, but some pumpkins are secretly rotten, and clicking one ruins the garden and ends the game.",
-        "background": "I built this with a team at Clemson University's HelloWorld hackathon in October 2019. We were all first-year students in the same intro class, building our first project right after learning Java, and we had 24 hours before presenting to the judges. Our team leader was a teaching assistant for that class and guided us in using Java's GUI libraries, Java Swing and JavaFX.",
-        "role": "I built the time tracking and the feedback display: the countdown timer and the messages shown to the player, like the time left and Game Over. My teammates handled the graphics, the rest of the interface and scoring.",
+        "background": "I built this with a team of four at Clemson University's HelloWorld hackathon in October 2019. We were all first-year students in the same intro class, building our first project right after learning Java, and we had 24 hours before presenting to the judges. Our mentor was a teaching assistant for that class and guided us through Java's GUI libraries; we built the game with Java Swing.",
+        "role": "I built the time tracking and the feedback display. The countdown is a java.util.Timer that runs a task once a second for a 10-second round and updates the \"Time Left\" label. It shows \"Time's up!!\" when the clock reaches zero and stops early when a rotten pumpkin shows \"Game Over!\". When a round ends, the play button turns green, and clicking it resets the pumpkins and starts a new countdown. My teammates handled the artwork, placing the graphics in the interface, and scoring and pumpkin behavior.",
         "how_it_works": [
-          "The patch is a grid of pumpkins on a night-sky background, next to a spooky tree.",
-          "Clicking a healthy pumpkin smashes it and adds to the score in the top-left corner.",
-          "A countdown timer under the pumpkin play button shows how many seconds are left.",
-          "The game ends when time runs out or a rotten pumpkin is clicked, and shows Game Over with the final score. The play button starts a new round."
+          "The game is a single Swing window. Each of the 14 pumpkins is a JLabel showing an image, placed at a fixed position next to a spooky tree.",
+          "Clicking a healthy pumpkin swaps its image for a smashed one and adds 100 points to the score in the corner.",
+          "Four of the pumpkins are rotten. Clicking one turns it green and ends the game with Game Over.",
+          "Each round lasts 10 seconds, counted down under the pumpkin play button. Once the round ends, clicks no longer score."
         ],
-        "challenge": "Mouse-click precision. Clicks didn't always land on the pumpkin the player was aiming at, which made the game feel less responsive than it looked. We ran out of time to fix it during the hackathon.",
+        "challenge": "Mouse-click precision. Each pumpkin only responds to a mouseClicked event on its own small 60 by 54 pixel label. Looking back at the code, a click only counts in Swing if the mouse doesn't move at all between press and release, so quick clicks on a fast-paced game were often dropped. Listening for mousePressed instead would have fixed it, but we ran out of time during the hackathon.",
         "result": "We presented a working game to the judges at the end of the 24 hours. We didn't place, but the visuals came out looking great, and it was a strong first project for a team that had just learned Java.",
         "learned": [
-          "Building a graphical interface with Java Swing and JavaFX, beyond the console programs from class.",
-          "Working against a hard deadline with a team, splitting the game into parts each person could own.",
-          "Next time, I'd test the click detection early instead of after the visuals were done."
+          "Building a graphical interface with Java Swing, beyond the console programs from class.",
+          "Swing components should only be updated on Swing's own event thread. Our java.util.Timer updated the label from a background thread; javax.swing.Timer is the safer tool.",
+          "Repeated code is a sign to use data: each of the 14 pumpkins has its own copy of the same click handler, where an array and a loop would have done the job.",
+          "Next time, I'd test the controls early instead of after the visuals were done, and reset the score when a new round starts."
         ]
-      }
+      },
+      "repo": "https://github.com/ddwight416/pumpkin-game"
     },
     {
       "title": "Personal Portfolio Website",
