@@ -2,15 +2,31 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import type { Project, ProjectDetails as Details } from "@/types/resume";
+import type { DetailText, Project, ProjectDetails as Details } from "@/types/resume";
 
 // Headings for each part of the write-up, in the order they appear.
-const PARTS: { key: keyof Details; heading: string }[] = [
+const PARTS: { key: Exclude<keyof Details, "summary">; heading: string }[] = [
+  { key: "background", heading: "Background" },
   { key: "role", heading: "My role" },
   { key: "how_it_works", heading: "How it works" },
   { key: "challenge", heading: "Challenge" },
   { key: "result", heading: "Result" },
+  { key: "learned", heading: "What I learned" },
 ];
+
+// A section is a paragraph, or a bulleted list when given as an array.
+function Body({ text }: { text: DetailText }) {
+  if (Array.isArray(text)) {
+    return (
+      <ul className="bullets">
+        {text.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+    );
+  }
+  return <p>{text}</p>;
+}
 
 type Props = {
   project: Project | null; // the project to show, or null when closed
@@ -60,14 +76,15 @@ export default function ProjectDetails({ project, onClose }: Props) {
 
             {project.details?.summary && <p className="dialog-summary">{project.details.summary}</p>}
 
-            {PARTS.map(({ key, heading }) =>
-              project.details?.[key] ? (
+            {PARTS.map(({ key, heading }) => {
+              const text = project.details?.[key];
+              return text && text.length > 0 ? (
                 <section key={key}>
                   <h4>{heading}</h4>
-                  <p>{project.details[key]}</p>
+                  <Body text={text} />
                 </section>
-              ) : null
-            )}
+              ) : null;
+            })}
 
             {(project.demo || project.repo) && (
               <div className="dialog-links">

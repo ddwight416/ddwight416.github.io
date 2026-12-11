@@ -14,12 +14,17 @@ export type ExperienceItem = {
 
 // Longer write-up shown in the project's "Read more" window. Every field is optional:
 // leave out any you don't need, and leave out "details" entirely to hide the button.
+// Each section is either a paragraph (a string) or a bulleted list (an array of strings).
+export type DetailText = string | string[];
+
 export type ProjectDetails = {
-  summary?: string;      // one or two sentences: what it is and who it's for
-  role?: string;         // what you personally did, especially on team projects
-  how_it_works?: string; // the interesting technical decisions
-  challenge?: string;    // a problem you hit and how you solved it
-  result?: string;       // who used it, where you presented it, what's next
+  summary?: string;           // one or two sentences: what it is and who it's for
+  background?: DetailText;    // where the project came from, e.g. an earlier version
+  role?: DetailText;          // what you personally did, especially on team projects
+  how_it_works?: DetailText;  // the interesting technical decisions
+  challenge?: DetailText;     // a problem you hit and how you solved it
+  result?: DetailText;        // who used it, where you presented it, what's next
+  learned?: DetailText;       // what you took away from it
 };
 
 export type Project = {

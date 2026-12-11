@@ -141,17 +141,31 @@
         "Next.js",
         "React",
         "Tailwind CSS",
-        "JavaScript"
+        "Vercel",
+        "Playwright"
       ],
       "descr": [
-        "Built a memory-matching web app with Next.js and Tailwind CSS as a Trace Camp demo",
-        "Deployed live to Vercel, with version control on GitHub",
-        "Presented it virtually to university professors and Trace Camp attendees"
+        "Memory-matching game where hidden Kingdom Hearts imposters cost you points",
+        "Redesigned with a shuffled deck, a single rules config and 3D card flips",
+        "Upgraded to Next.js 14 to fix a broken Vercel deploy, verified with Playwright tests"
       ],
       "details": {
-        "summary": "A Final Fantasy-themed memory-matching web game, built as a demo for Trace Camp.",
-        "how_it_works": "Built with Next.js and React and styled with Tailwind CSS. The code is versioned on GitHub and the game is deployed live on Vercel.",
-        "result": "Presented virtually to university professors and Trace Camp attendees."
+        "summary": "A memory game where knowing your franchises is part of the challenge. Players flip cards to find matching pairs of Final Fantasy heroes, but a few Kingdom Hearts imposters are hidden in the deck. Matching heroes raises your grade, every imposter you uncover lowers it, and you need 400 points or more to pass.",
+        "background": "I built the first version in 2021, early in learning React, as a Trace Camp demo that I presented to professors and attendees. It worked, but every card was its own hard-coded piece of state (16 in total), and the scoring ran through a chain of effects that could fire at the wrong time. The layout didn't adjust to different screens, and the card order never changed, so after one game you knew where everything was.",
+        "role": "I came back to the game and redesigned it as version 2. I planned the changes, reviewed the code and tested it, with the help of an AI coding assistant.",
+        "how_it_works": [
+          "Clearer rules: matched hero pairs stay face up and mismatches flip back. Imposters cost points the moment they're flipped and stay face up, so you can still match them, at an even bigger cost. Hero and imposter cards are tracked separately, so flipping an imposter never breaks a hero pair you've started.",
+          "A real deck: cards are generated from one list and shuffled with a Fisher-Yates shuffle at the start of every game. All point values live in one config file that the instructions screen also reads, so the rules text can never fall out of date.",
+          "Screen flow: one parent component switches between the intro, menu, instructions and game screens and owns the high score, which is saved in sessionStorage so it survives a page refresh.",
+          "Visual design: a blue, white and teal theme, a card grid that stretches evenly to fit any screen, 3D CSS card flips and highlighted pairs."
+        ],
+        "challenge": "After the redesign, the Vercel preview build failed, and the cause turned out to be the platform, not the game. Next.js 10 crashes on Node 17 and newer, and Vercel no longer offers the older Node versions it needs. The site had last been deployed in 2021, so this had never come up. I upgraded to Next.js 14 and React 18, which needed no changes to the game code, then reran an automated Playwright test covering every scoring rule, the shuffle and the high score, and the build went green.",
+        "result": "I worked on a feature branch and merged through a pull request with preview deployments. Before merging, I tagged the original as v1.0-original, so the old version can still be browsed and Vercel can roll the live site back to it.",
+        "learned": [
+          "Store your data in one place and generate the rest from it: one deck array replaced 16 state variables and about 15 effect hooks.",
+          "Game rules are easier to get right as explicit event handlers than as side effects that react to state changes.",
+          "An old project can stop deploying even when nobody touches its code, because the platform underneath keeps changing."
+        ]
       }
     },
     {
