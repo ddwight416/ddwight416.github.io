@@ -136,7 +136,17 @@
   "projects": [
     {
       "title": "JobDawg",
-      "image": "/images/projects/jobdawg.svg",
+      "image": "/images/projects/jobdawg-home.jpg",
+      "gallery": [
+        {
+          "src": "/images/projects/jobdawg-home.jpg",
+          "caption": "The splash page signed-out visitors see, with a Get Started button."
+        },
+        {
+          "src": "/images/projects/jobdawg-add-opportunity.jpg",
+          "caption": "Adding an opportunity to the tracker, with a skill match against the skills from your résumé."
+        }
+      ]
       "tech": [
         "Next.js",
         "React",
