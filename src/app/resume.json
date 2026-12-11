@@ -135,6 +135,40 @@
   ],
   "projects": [
     {
+      "title": "JobDawg",
+      "image": "/images/projects/jobdawg.svg",
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "MongoDB",
+        "NextAuth",
+        "Google Gemini",
+        "Tailwind CSS"
+      ],
+      "descr": [
+        "Full-stack app that helps UGA students find and track jobs, internships and volunteer work",
+        "Gemini recommends opportunities from a preferences quiz or an uploaded résumé",
+        "I led the team's GitHub workflow and built error handling, signed-out views and the listings page"
+      ],
+      "details": {
+        "summary": "JobDawg is a full-stack web app that helps University of Georgia students find and track jobs, internships and volunteer opportunities. Students create an account, verify their email, and fill out a preferences questionnaire or upload a résumé. Google Gemini then recommends matching opportunities, which students can save, mark as applied or dismiss.",
+        "role": [
+          "GitHub captain: I created the team repository through GitHub Classroom and ran our workflow, with a branch for each major feature, pull requests reviewed and merged into main, merge conflicts resolved during integration, and issues filed for bugs and remaining tasks. I also made sure each teammate committed regularly to their branch.",
+          "Error handling and invalid routes: I built the custom 404 page, which also appears for valid-looking URLs whose records don't exist, like a job ID that isn't in the database. I handled failed requests by checking HTTP status codes, since fetch doesn't treat a 404 or 500 as an error on its own, and showed clear loading and error states with a retry option instead of a blank or broken page.",
+          "Front-end access control: I built the signed-out experience for private pages, showing a sign-in prompt in place of tracker content and hiding edit and delete controls from users who aren't logged in. A teammate handled server-side route protection and ownership checks.",
+          "Opportunity listings: I built the opportunity list page and its reusable card components."
+        ],
+        "how_it_works": [
+          "Saved jobs flow into a personal tracker with full create, read, update and delete support, status and deadline tracking, and email reminders sent through Resend.",
+          "Built with Next.js 16 (App Router), React 19 and TypeScript, with Tailwind CSS for a responsive interface.",
+          "NextAuth credentials sign-in with bcrypt-hashed passwords, and MongoDB with Mongoose for storage.",
+          "Private pages are protected by Next.js middleware, every private API action checks the user's session, and edits and deletes also check that the user owns the record."
+        ],
+        "learned": "Next.js, React (hooks and Context), TypeScript, NextAuth, MongoDB and Mongoose, REST APIs, async/await, Tailwind CSS, and team Git workflows: branching, pull requests, code review and issues."
+      }
+    },
+    {
       "title": "Final Fantasy Matching Game",
       "image": "/images/projects/ff-board-pass.jpg",
       "gallery": [
