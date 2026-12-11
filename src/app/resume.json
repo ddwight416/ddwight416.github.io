@@ -146,7 +146,7 @@
           "src": "/images/projects/jobdawg-add-opportunity.jpg",
           "caption": "Adding an opportunity to the tracker, with a skill match against the skills from your résumé."
         }
-      ]
+      ],
       "tech": [
         "Next.js",
         "React",
