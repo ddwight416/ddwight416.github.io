@@ -136,14 +136,14 @@
   "projects": [
     {
       "title": "JobDawg",
-      "image": "/images/projects/jobdawg-home.jpg",
+      "image": "/images/projects/splash.png",
       "gallery": [
         {
-          "src": "/images/projects/jobdawg-home.jpg",
+          "src": "/images/projects/splash.png",
           "caption": "The splash page signed-out visitors see, with a Get Started button."
         },
         {
-          "src": "/images/projects/jobdawg-add-opportunity.jpg",
+          "src": "/images/projects/form-view.png",
           "caption": "Adding an opportunity to the tracker, with a skill match against the skills from your résumé."
         }
       ],
