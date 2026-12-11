@@ -149,6 +149,8 @@
         "Redesigned with a shuffled deck, a single rules config and 3D card flips",
         "Upgraded to Next.js 14 to fix a broken Vercel deploy, verified with Playwright tests"
       ],
+      "demo": "https://matching-game-eta.vercel.app/",
+      "repo": "https://github.com/ddwight416/Matching-Game",
       "details": {
         "summary": "A memory game where knowing your franchises is part of the challenge. Players flip cards to find matching pairs of Final Fantasy heroes, but a few Kingdom Hearts imposters are hidden in the deck. Matching heroes raises your grade, every imposter you uncover lowers it, and you need 400 points or more to pass.",
         "background": "I built the first version in 2021, early in learning React, as a Trace Camp demo that I presented to professors and attendees. It worked, but every card was its own hard-coded piece of state (16 in total), and the scoring ran through a chain of effects that could fire at the wrong time. The layout didn't adjust to different screens, and the card order never changed, so after one game you knew where everything was.",
