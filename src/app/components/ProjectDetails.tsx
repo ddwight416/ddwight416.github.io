@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { DetailText, Project, ProjectDetails as Details } from "@/types/resume";
 
@@ -35,13 +35,25 @@ type Props = {
 
 export default function ProjectDetails({ project, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [shot, setShot] = useState(0); // which gallery picture is shown
+
+  // Pictures for the top of the window: the gallery, or just the project's main image.
+  const pictures = project?.gallery?.length
+    ? project.gallery
+    : project
+      ? [{ src: project.image, caption: "" }]
+      : [];
+  const current = pictures[Math.min(shot, pictures.length - 1)];
 
   // Open or close the browser's built-in dialog when the chosen project changes.
   // showModal() handles Esc to close, keeps keyboard focus inside, and dims the page.
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (project && !dialog.open) dialog.showModal();
+    if (project && !dialog.open) {
+      setShot(0); // always start at the first picture
+      dialog.showModal();
+    }
     if (!project && dialog.open) dialog.close();
   }, [project]);
 
@@ -64,7 +76,27 @@ export default function ProjectDetails({ project, onClose }: Props) {
             ×
           </button>
 
-          <Image className="dialog-image" src={project.image} alt={project.title} width={800} height={450} />
+          <figure className="dialog-gallery">
+            <a href={current.src} target="_blank" rel="noopener noreferrer" title="Open full size">
+              <Image className="dialog-image" src={current.src} alt={current.caption || project.title} width={1600} height={955} />
+            </a>
+            {current.caption && <figcaption>{current.caption}</figcaption>}
+            {pictures.length > 1 && (
+              <div className="dialog-thumbs" role="group" aria-label="Screenshots">
+                {pictures.map((pic, i) => (
+                  <button
+                    key={pic.src}
+                    className={pic === current ? "active" : undefined}
+                    onClick={() => setShot(i)}
+                    aria-label={`Screenshot ${i + 1} of ${pictures.length}`}
+                    aria-pressed={pic === current}
+                  >
+                    <Image src={pic.src} alt="" width={160} height={96} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </figure>
 
           <div className="dialog-text">
             <h3 id="project-dialog-title">{project.title}</h3>

@@ -136,7 +136,21 @@
   "projects": [
     {
       "title": "Final Fantasy Matching Game",
-      "image": "/images/FF-image.jpeg",
+      "image": "/images/projects/ff-board-pass.jpg",
+      "gallery": [
+        {
+          "src": "/images/projects/ff-board-pass.jpg",
+          "caption": "Four of five hero pairs found: matched cards stay face up and highlighted, and the grade is high enough to pass."
+        },
+        {
+          "src": "/images/projects/ff-start.jpg",
+          "caption": "The menu screen, showing the session high score and the last game's grade."
+        },
+        {
+          "src": "/images/projects/ff-board-fail.jpg",
+          "caption": "Every Kingdom Hearts imposter flipped so far stays face up and costs points, so this grade is deep in the red."
+        }
+      ],
       "tech": [
         "Next.js",
         "React",

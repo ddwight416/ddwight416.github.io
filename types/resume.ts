@@ -35,6 +35,12 @@ export type Project = {
   demo?: string;         // link to the live project
   repo?: string;         // link to the code
   details?: ProjectDetails;
+  gallery?: Screenshot[]; // extra pictures shown in the "Read more" window
+};
+
+export type Screenshot = {
+  src: string;     // e.g. "/images/projects/my-game.jpg"
+  caption: string; // what the picture shows
 };
 
 export type Education = {
