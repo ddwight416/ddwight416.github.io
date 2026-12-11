@@ -1,0 +1,225 @@
+{
+  "name": "Dont'e Dwight",
+  "tagline": "Computer science student at the University of Georgia, interested in full-stack development and software engineering.",
+  "about": "I'm a computer science student at the University of Georgia, graduating in July 2027. I build web apps with React, Next.js and Node.js, and I've worked in Java, C and C++ since mentoring more than 100 students as a teaching assistant at Clemson. Outside of class I'm a Director at Chick-fil-A, where I run full restaurant operations and lead a team through high-volume shifts.",
+  "headshot": "/images/headshot.jpg",
+  "contact": {
+    "phone": "(678) 458-8605",
+    "email": "ddonte61@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/ddwight",
+    "github": "https://github.com/ddwight416"
+  },
+  "education": {
+    "school": "University of Georgia",
+    "location": "Athens, GA",
+    "degree": "Bachelor of Science in Computer Science",
+    "gpa": "3.66",
+    "graduation_date": "Expected July 2027",
+    "coursework": [
+      "Data Structures",
+      "Algorithms",
+      "Software Development",
+      "Software Engineering",
+      "Systems Programming",
+      "Web Programming",
+      "Database Management",
+      "Computer Networks",
+      "Computer Architecture",
+      "Theory of Computing",
+      "Discrete Math"
+    ]
+  },
+  "honors_and_awards": [
+    {
+      "honor": "Dean's List",
+      "date": "2021, 2026"
+    },
+    {
+      "honor": "Scholarship Award",
+      "date": "2023, 2026"
+    },
+    {
+      "honor": "President's List",
+      "date": "2019, 2020"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        "Java",
+        "Python",
+        "C",
+        "C++",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "SQL"
+      ]
+    },
+    {
+      "category": "Frameworks & Libraries",
+      "items": [
+        "React",
+        "Node.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Mongoose",
+        "JUnit",
+        "Java Swing"
+      ]
+    },
+    {
+      "category": "Developer Tools",
+      "items": [
+        "Git",
+        "VS Code",
+        "IntelliJ",
+        "Eclipse",
+        "Vim",
+        "Emacs",
+        "Postman"
+      ]
+    },
+    {
+      "category": "Databases",
+      "items": [
+        "MongoDB"
+      ]
+    },
+    {
+      "category": "Operating Systems",
+      "items": [
+        "Unix",
+        "Linux",
+        "Ubuntu",
+        "Windows"
+      ]
+    }
+  ],
+  "leadership_and_experience": [
+    {
+      "position": "Director",
+      "organization": "Chick-fil-A",
+      "location": "Newnan, GA",
+      "date": "Aug 2020 – Present",
+      "bullets": [
+        "Lead full restaurant operations independently, managing scheduling, inventory and food-safety compliance while directing the team through high-volume shifts",
+        "Drove customer satisfaction into the top 5% nationally (87% OSAT, lunch daypart) and CEM performance into the top 20–25% nationally",
+        "Maintain 95%+ quality and food-safety scores, including multiple 100% health inspections, while overseeing cash handling and payroll accuracy",
+        "Grew into training, drive-thru operations, scheduling and HR duties, including hiring, promotions and disciplinary actions"
+      ]
+    },
+    {
+      "position": "Software Developer (Volunteer)",
+      "organization": "LCR-Dixon",
+      "location": "Newnan, GA",
+      "date": "Jun 2021 – Aug 2021",
+      "bullets": [
+        "Converted LCR-Dixon's SAP software from procedural to object-oriented ABAP code, following the company's established coding standards",
+        "Developed ABAP software in SAP that simplified tax complexity for business clients",
+        "Managed client-supplied data in Excel spreadsheets for entry into the system"
+      ]
+    },
+    {
+      "position": "Undergraduate Teaching Assistant",
+      "organization": "Clemson University",
+      "location": "Clemson, SC",
+      "date": "Aug 2020 – May 2021",
+      "bullets": [
+        "Delivered lab instruction and mentored 100+ students in Java, C and C++, developing lab projects and exams alongside professors and graduate TAs",
+        "Reviewed and debugged student code in three languages, finding logic errors and memory issues, and graded 200+ assignments per semester against structured rubrics"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Final Fantasy Matching Game",
+      "image": "/images/projects/ff-board-pass.jpg",
+      "gallery": [
+        {
+          "src": "/images/projects/ff-board-pass.jpg",
+          "caption": "Four of five hero pairs found: matched cards stay face up and highlighted, and the grade is high enough to pass."
+        },
+        {
+          "src": "/images/projects/ff-start.jpg",
+          "caption": "The menu screen, showing the session high score and the last game's grade."
+        },
+        {
+          "src": "/images/projects/ff-board-fail.jpg",
+          "caption": "Every Kingdom Hearts imposter flipped so far stays face up and costs points, so this grade is deep in the red."
+        }
+      ],
+      "tech": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Vercel",
+        "Playwright"
+      ],
+      "descr": [
+        "Memory-matching game where hidden Kingdom Hearts imposters cost you points",
+        "Redesigned with a shuffled deck, a single rules config and 3D card flips",
+        "Upgraded to Next.js 14 to fix a broken Vercel deploy, verified with Playwright tests"
+      ],
+      "demo": "https://matching-game-eta.vercel.app/",
+      "repo": "https://github.com/ddwight416/Matching-Game",
+      "details": {
+        "summary": "A memory game where knowing your franchises is part of the challenge. Players flip cards to find matching pairs of Final Fantasy heroes, but a few Kingdom Hearts imposters are hidden in the deck. Matching heroes raises your grade, every imposter you uncover lowers it, and you need 400 points or more to pass.",
+        "background": "I built the first version in 2021, early in learning React, as a Trace Camp demo that I presented to professors and attendees. It worked, but every card was its own hard-coded piece of state (16 in total), and the scoring ran through a chain of effects that could fire at the wrong time. The layout didn't adjust to different screens, and the card order never changed, so after one game you knew where everything was.",
+        "role": "I came back to the game and redesigned it as version 2. I planned the changes, reviewed the code and tested it, with the help of an AI coding assistant.",
+        "how_it_works": [
+          "Clearer rules: matched hero pairs stay face up and mismatches flip back. Imposters cost points the moment they're flipped and stay face up, so you can still match them, at an even bigger cost. Hero and imposter cards are tracked separately, so flipping an imposter never breaks a hero pair you've started.",
+          "A real deck: cards are generated from one list and shuffled with a Fisher-Yates shuffle at the start of every game. All point values live in one config file that the instructions screen also reads, so the rules text can never fall out of date.",
+          "Screen flow: one parent component switches between the intro, menu, instructions and game screens and owns the high score, which is saved in sessionStorage so it survives a page refresh.",
+          "Visual design: a blue, white and teal theme, a card grid that stretches evenly to fit any screen, 3D CSS card flips and highlighted pairs."
+        ],
+        "challenge": "After the redesign, the Vercel preview build failed, and the cause turned out to be the platform, not the game. Next.js 10 crashes on Node 17 and newer, and Vercel no longer offers the older Node versions it needs. The site had last been deployed in 2021, so this had never come up. I upgraded to Next.js 14 and React 18, which needed no changes to the game code, then reran an automated Playwright test covering every scoring rule, the shuffle and the high score, and the build went green.",
+        "result": "I worked on a feature branch and merged through a pull request with preview deployments. Before merging, I tagged the original as v1.0-original, so the old version can still be browsed and Vercel can roll the live site back to it.",
+        "learned": [
+          "Store your data in one place and generate the rest from it: one deck array replaced 16 state variables and about 15 effect hooks.",
+          "Game rules are easier to get right as explicit event handlers than as side effects that react to state changes.",
+          "An old project can stop deploying even when nobody touches its code, because the platform underneath keeps changing."
+        ]
+      }
+    },
+    {
+      "title": "Pumpkin Game",
+      "image": "/images/scary-pumpkin.jpeg",
+      "tech": [
+        "Java"
+      ],
+      "descr": [
+        "Built the time-tracking system and in-game feedback display in Java for a team hackathon project",
+        "Collaborated with a 4-person team covering graphics, GUI and scoring at Clemson's HelloWorld hackathon"
+      ],
+      "details": {
+        "summary": "A Java game built by a 4-person team at Clemson's HelloWorld hackathon.",
+        "role": "I built the time-tracking system and the in-game feedback display. My teammates handled the graphics, the GUI and scoring."
+      }
+    },
+    {
+      "title": "Personal Portfolio Website",
+      "image": "/images/portfolio.png",
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "CSS"
+      ],
+      "descr": [
+        "Built an interactive, data-driven portfolio with sections for projects, skills, experience and education",
+        "Every section renders from a single JSON file, so adding a new project or job means editing data, not code",
+        "Features a project carousel with keyboard and swipe controls, and a navigation menu that follows your scroll position"
+      ],
+      "repo": "https://github.com/ddwight416/ddwight416.github.io",
+      "details": {
+        "summary": "This site: my portfolio, rebuilt in Next.js, React and TypeScript from my earlier HTML and CSS version.",
+        "role": "I designed and built the whole site, from the layout and UGA color scheme to the interactive parts.",
+        "how_it_works": "Every section renders from a single resume.json file through typed React components, so adding a job or project means editing data, not code. The site is exported as static HTML so it can be hosted on GitHub Pages.",
+        "challenge": "Making the side menu follow the reader. It tracks which section heading has passed the upper part of the screen, with special cases for the very top and bottom of the page so short sections still highlight correctly."
+      }
+    }
+  ]
+}
