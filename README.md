@@ -1,6 +1,6 @@
 # React CV Project
 
-Build a résumé (CV) site in React with **Next.js App Router** that:
+Build a resumé (CV) site in React with **Next.js App Router** that:
 
 - Part 1: Read data from `resume.json` and render it through reusable components. 
 - Part 2: Implement a **/contact** client route and render the contact page at `/contact`.
